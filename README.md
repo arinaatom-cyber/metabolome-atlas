@@ -4,7 +4,7 @@ A curated, accession-level catalogue of publicly deposited human mass-spectromet
 
 **Development snapshot — 22 December 2026.** The catalogue is provisional; inclusion can change as source files and sample-level acquisition evidence are reviewed.
 
-[Anatomical catalogue](index.html) · [Accession list (CSV)](catalogue.csv) · [Selection and harmonization methods](METHODS.md)
+[Anatomical catalogue](https://arinaatom-cyber.github.io/metabolome-atlas/) · [Accession list (CSV)](catalogue.csv) · [Selection and harmonization methods](METHODS.md)
 
 ## Catalogue scope
 
@@ -25,7 +25,7 @@ Original compound names and identifiers will be preserved. The planned harmoniza
 
 ## Data access and citation
 
-Use the accession links to obtain source data and cite the original studies. A versioned Zenodo record for the catalogue documentation is planned; a DOI will be added after deposition. The current package does not contain project datasets.
+Use the accession links to obtain source data and cite the original studies. The initial catalogue documentation is deposited in Zenodo, version 0.1.0-catalogue: [10.5281/zenodo.25543240](https://doi.org/10.5281/zenodo.25543240). The record metadata are public; the deposited file is restricted. No project datasets are included.
 
 ## Status
 
