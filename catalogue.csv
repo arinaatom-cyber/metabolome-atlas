@@ -1,0 +1,155 @@
+accession,repository,url,organ
+MSV000097228,MassIVE / GNPS,https://massive.ucsd.edu/ProteoSAFe/QueryMSV?id=MSV000097228,Bone marrow / hematopoietic system
+MTBLS6402,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS6402,Adrenal gland
+MTBLS10498,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS10498,Uterine cervix
+MTBLS10545,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS10545,Lung
+MTBLS1925,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS1925,Pancreas
+MTBLS4708,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS4708,Brain
+MTBLS9136,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS9136,Blood / hematopoietic system
+MTBLS15414,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS15414,Kidney
+MTBLS10469,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS10469,Hematopoietic system
+MTBLS7740,MetaboLights,https://doi.org/10.1038/s42003-023-05548-w,Neural lineage; not resected brain tissue
+MTBLS15966,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS15966,Stomach
+ST002173,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002173,Breast
+ST002408,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002408,Breast
+ST002747,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002747,Lung
+ST002910,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002910,Breast
+ST002935,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002935,Brain tumor microenvironment; peripheral blood
+ST002959,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002959,Breast
+ST003029,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003029,Colon / colorectum
+ST003102,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003102,Ovary / fallopian tube
+ST003153,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003153,Breast
+ST003262,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003262,Brain
+ST003263,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003263,Uterus / endometrium
+ST003405,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003405,Bone
+ST003964,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003964,Hematopoietic / lymphoid system
+ST004105,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004105,Colon / colorectum
+ST004220,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004220,Lung
+ST004282,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004282,Breast
+ST004515,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004515,Pancreas
+ST004621,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004621,Stomach
+ST004622,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004622,Stomach
+ST004761,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004761,Blood / hematopoietic system
+ST003305,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003305,Breast
+ST000054,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000054,Breast
+ST000058,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000058,Breast
+ST000087,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000087,Ovary
+ST001133,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001133,Prostate
+ST001920,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001920,Breast
+ST002578,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002578,Ovary
+ST003045,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003045,Rectum
+ST004427,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004427,Breast; Prostate
+ST002248,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002248,Hypopharynx
+ST002341,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002341,Colon / colorectum
+ST002731,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002731,Prostate
+ST002755,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002755,Lung
+ST002839,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002839,Lung
+ST003194,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003194,Brain
+ST003210,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003210,Breast
+ST003880,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003880,Spine / intervertebral disc
+ST004029,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004029,Bone marrow / hematopoietic system
+ST004099,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004099,Blood / hematopoietic system
+ST004103,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004103,Breast
+ST004280,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004280,Colon / colorectum
+ST004386,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004386,Hematopoietic / lymphoid system
+ST004608,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004608,Colon / colorectum
+ST004609,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004609,Colon / colorectum
+ST004967,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004967,Pancreas (modeled lineage; not pancreatic tissue)
+ST005017,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005017,Breast
+ST002505,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002505,Liver
+ST003953,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003953,Stomach
+ST004032,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004032,Colon / colorectum
+ST000465,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000465,Kidney
+ST002234,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002234,Bone
+ST002285,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002285,Blood / hematopoietic system
+ST002716,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002716,Heart
+ST002717,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002717,Heart
+ST002719,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002719,Lung
+ST002927,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002927,Cervix
+ST003027,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003027,Esophagus
+ST003033,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003033,Skin
+ST003274,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003274,Heart
+ST003365,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003365,Breast
+ST003367,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003367,Breast
+ST003411,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003411,Breast
+ST003412,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003412,Breast
+ST003427,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003427,Breast
+ST003428,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003428,Breast
+ST003429,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003429,Breast
+ST003430,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003430,Breast
+ST003431,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003431,Breast
+ST003432,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003432,Breast
+ST003433,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003433,Breast
+ST003638,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003638,Pancreas
+ST003665,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003665,Pancreas
+ST003737,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003737,Brain (microglial differentiation model; not sampled brain tissue)
+ST004058,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004058,Bone marrow / hematopoietic system
+ST004135,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004135,Kidney
+ST004166,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004166,Skeletal muscle
+ST004205,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004205,Brain (modeled lineage; not brain tissue)
+ST001142,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001142,Multiple organs; see per-line annotations
+PDC000739,PDC,https://pdc.cancer.gov/pdc/study/PDC000739,Skin (primary origin); metastatic sites vary
+PDC000740,PDC,https://pdc.cancer.gov/pdc/study/PDC000740,Skin (primary origin); metastatic sites vary
+PDC000534,PDC,https://pdc.cancer.gov/pdc/study/PDC000534,Kidney
+PDC000544,PDC,https://pdc.cancer.gov/pdc/study/PDC000544,Kidney
+PDC000561,PDC,https://pdc.cancer.gov/pdc/study/PDC000561,Bone marrow / hematopoietic system
+MTBLS264,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS264,Blood / hematopoietic system
+MTBLS267,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS267,Blood / hematopoietic system
+MTBLS13729,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS13729,Colon
+MTBLS127,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS127,Liver; skin
+MTBLS11844,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS11844,Hematopoietic system
+MTBLS11858,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS11858,Hematolymphoid system
+MTBLS16386,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS16386,Lung
+MTBLS2806,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS2806,Brain
+MTBLS12783,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS12783,Colon
+MTBLS13190,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS13190,Bone
+MTBLS12245,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS12245,Ovary
+MTBLS5155,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS5155,Skin
+MTBLS15182,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS15182,Lung
+MTBLS16108,MetaboLights,https://www.ebi.ac.uk/metabolights/MTBLS16108,Stomach
+ST001860,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001860,Pancreas
+ST003370,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003370,"Lung, liver, breast"
+ST003639,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003639,Urinary bladder
+ST004104,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004104,No mature organ. Parental fibroblasts from skin.
+ST004558,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004558,"Esophagus, breast"
+ST005225,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005225,Colon
+ST005289,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005289,Brain
+ST005473,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005473,Breast
+ST005512,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005512,Oral cavity
+ST005115,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005115,Brain
+ST000093,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000093,Skin
+ST000379,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000379,Liver
+ST000390,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000390,Lung
+ST001045,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001045,Colon
+ST001306,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001306,Penis
+ST001364,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001364,Heart
+ST003104,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003104,Heart
+ST004160,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004160,"Lung, cervix, breast, bone"
+ST004323,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004323,Heart
+ST000111,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000111,Lung
+ST001211,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001211,Haematopoietic system
+ST001983,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001983,Ovary and fallopian tube
+ST002273,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002273,Liver
+ST000784,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000784,Prostate
+ST001170,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001170,Breast
+ST002151,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002151,Placenta
+ST003970,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003970,Blood
+ST001653,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001653,Hematopoietic / lymphoid system
+ST001835,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001835,Hematopoietic / immune system
+ST002084,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002084,Hematopoietic / lymphoid system
+ST003963,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003963,Hematopoietic / lymphoid system
+ST003965,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003965,Hematopoietic / lymphoid system
+ST004272,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004272,Male reproductive system
+ST000380,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000380,Liver
+ST004027,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004027,Hematopoietic / immune system
+ST001908,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001908,Hematopoietic system
+ST002548,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002548,Lung
+ST001191,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001191,Lung
+ST004616,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004616,Eye (retinal model)
+ST001403,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001403,Liver
+ST001404,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001404,Liver
+ST003741,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003741,Peripheral blood
+ST001957,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001957,Midbrain lineage in vitro
+ST000404,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000404,Hematopoietic system
+ST002825,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002825,Brain
+ST001779,Metabolomics Workbench,https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001779,Lung

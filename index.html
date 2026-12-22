@@ -1,0 +1,960 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Human MS Metabolome Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:#20313e;font:15px/1.5 system-ui,sans-serif}header{background:#133b44;color:white;padding:36px max(24px,calc((100% - 1240px)/2))}h1{font-size:clamp(25px,4vw,43px);margin:6px 0}header p{max-width:760px;margin:8px 0 18px;color:#d5e7e8}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{color:#c2e5de}.container{max-width:1240px;margin:24px auto;padding:0 20px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px}.stat,.panel{background:white;border:1px solid #d8e1e5;border-radius:12px;padding:18px}.stat strong{display:block;font-size:28px;color:#176b6b}.layout{display:grid;grid-template-columns:340px 1fr;gap:20px}.panel h2{font-size:20px;margin:0 0 6px}.muted{color:#607581;font-size:13px}.figure{position:relative;margin:8px auto 14px;width:260px;height:440px}.figure svg{width:100%;height:100%}.marker{position:absolute;border:2px solid white;border-radius:100%;background:#287b7d;color:white;width:32px;height:32px;cursor:pointer;box-shadow:0 0 0 1px #287b7d;font-weight:700}.marker.active{background:#c45c36;box-shadow:0 0 0 1px #c45c36}.zonebuttons{display:flex;flex-wrap:wrap;gap:6px}button{cursor:pointer}button.filter{border:1px solid #aac3c5;background:#f6fbfb;color:#21565c;border-radius:6px;padding:6px 9px;font-size:13px}button.filter.active{background:#176b6b;color:white}.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}input,select{width:100%;padding:10px;border:1px solid #bbc9ce;border-radius:6px;background:white;color:#20313e;font:inherit}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #e3eaed;vertical-align:top}th{color:#46616b;font-size:12px;text-transform:uppercase}a{color:#176b6b}footer{max-width:1240px;margin:20px auto;padding:0 20px 30px;color:#536d78;font-size:13px}.scroll{overflow-x:auto} @media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr}}
+</style>
+<header><div>Development snapshot · 22 December 2026</div><h1>Human MS Metabolome Atlas</h1><p>Explore publicly deposited metabolomics studies by anatomical origin and access their original repository records.</p><div class="nav"><a href="catalogue.csv">Accession list (CSV)</a><a href="METHODS.md">Selection methods</a><a href="README.md">About the catalogue</a></div></header>
+<main class="container"><div class="stats" id="stats"></div><div class="layout"><section class="panel"><h2>Anatomical navigation</h2><p class="muted">Schematic regions, not sampling sites. Select a region to filter accessions.</p><div class="figure" id="figure"><svg viewBox="0 0 260 440" aria-hidden="true"><g fill="#dbe7e8" stroke="#9ab3b6" stroke-width="1.5"><ellipse cx="130" cy="40" rx="29" ry="35"/><path d="M116 69 L116 87 L83 98 Q71 106 65 132 L39 236 Q38 246 45 248 Q52 250 57 240 L84 165 L86 227 L98 274 L92 389 Q90 407 103 410 Q112 410 115 397 L130 302 L145 397 Q149 410 161 409 Q171 406 168 389 L162 274 L174 227 L176 165 L203 240 Q208 250 215 248 Q222 246 221 236 L195 132 Q189 106 177 98 L144 87 L144 69 Z"/></g><g fill="#afc8c8" stroke="#8aa6a8" stroke-width="1"><ellipse cx="130" cy="40" rx="19" ry="19"/><ellipse cx="113" cy="128" rx="16" ry="26"/><ellipse cx="147" cy="128" rx="16" ry="26"/><path d="M130 139 C110 118 105 145 130 163 C155 145 150 118 130 139Z"/><path d="M102 165 Q144 152 150 171 Q126 187 102 180Z"/><ellipse cx="146" cy="187" rx="15" ry="9"/><rect x="109" y="198" width="43" height="38" rx="11"/><ellipse cx="130" cy="257" rx="13" ry="12"/></g></svg></div><div class="zonebuttons" id="zones"></div></section><section class="panel"><h2>Study catalogue</h2><p class="muted">Only accessions, repository links and anatomical navigation labels are included. No study files are hosted.</p><div class="filters"><input id="search" placeholder="Search accession or organ" aria-label="Search catalogue"><select id="repo" aria-label="Repository"><option value="">All repositories</option></select></div><div class="muted" id="summary" aria-live="polite"></div><div class="scroll"><table><thead><tr><th>Accession</th><th>Repository</th><th>Organ / lineage</th></tr></thead><tbody id="results"></tbody></table></div></section></div><section class="panel" style="margin-top:20px"><h2>Metabolite coverage and HMDB</h2><p>Compound-level search and organ-specific metabolite coverage are pending verified harmonization of the source matrices. No metabolite counts or identifiers have been inferred.</p></section></main><footer>Catalogue in development. Source records retain their original terms. Counts refer to distinct accessions; not participants, samples or publications.</footer>
+<script>
+const data=[
+  {
+    "accession": "MSV000097228",
+    "repository": "MassIVE / GNPS",
+    "url": "https://massive.ucsd.edu/ProteoSAFe/QueryMSV?id=MSV000097228",
+    "organ": "Bone marrow / hematopoietic system"
+  },
+  {
+    "accession": "MTBLS6402",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS6402",
+    "organ": "Adrenal gland"
+  },
+  {
+    "accession": "MTBLS10498",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS10498",
+    "organ": "Uterine cervix"
+  },
+  {
+    "accession": "MTBLS10545",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS10545",
+    "organ": "Lung"
+  },
+  {
+    "accession": "MTBLS1925",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS1925",
+    "organ": "Pancreas"
+  },
+  {
+    "accession": "MTBLS4708",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS4708",
+    "organ": "Brain"
+  },
+  {
+    "accession": "MTBLS9136",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS9136",
+    "organ": "Blood / hematopoietic system"
+  },
+  {
+    "accession": "MTBLS15414",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS15414",
+    "organ": "Kidney"
+  },
+  {
+    "accession": "MTBLS10469",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS10469",
+    "organ": "Hematopoietic system"
+  },
+  {
+    "accession": "MTBLS7740",
+    "repository": "MetaboLights",
+    "url": "https://doi.org/10.1038/s42003-023-05548-w",
+    "organ": "Neural lineage; not resected brain tissue"
+  },
+  {
+    "accession": "MTBLS15966",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS15966",
+    "organ": "Stomach"
+  },
+  {
+    "accession": "ST002173",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002173",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST002408",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002408",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST002747",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002747",
+    "organ": "Lung"
+  },
+  {
+    "accession": "ST002910",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002910",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST002935",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002935",
+    "organ": "Brain tumor microenvironment; peripheral blood"
+  },
+  {
+    "accession": "ST002959",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002959",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003029",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003029",
+    "organ": "Colon / colorectum"
+  },
+  {
+    "accession": "ST003102",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003102",
+    "organ": "Ovary / fallopian tube"
+  },
+  {
+    "accession": "ST003153",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003153",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003262",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003262",
+    "organ": "Brain"
+  },
+  {
+    "accession": "ST003263",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003263",
+    "organ": "Uterus / endometrium"
+  },
+  {
+    "accession": "ST003405",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003405",
+    "organ": "Bone"
+  },
+  {
+    "accession": "ST003964",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003964",
+    "organ": "Hematopoietic / lymphoid system"
+  },
+  {
+    "accession": "ST004105",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004105",
+    "organ": "Colon / colorectum"
+  },
+  {
+    "accession": "ST004220",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004220",
+    "organ": "Lung"
+  },
+  {
+    "accession": "ST004282",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004282",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST004515",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004515",
+    "organ": "Pancreas"
+  },
+  {
+    "accession": "ST004621",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004621",
+    "organ": "Stomach"
+  },
+  {
+    "accession": "ST004622",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004622",
+    "organ": "Stomach"
+  },
+  {
+    "accession": "ST004761",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004761",
+    "organ": "Blood / hematopoietic system"
+  },
+  {
+    "accession": "ST003305",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003305",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST000054",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000054",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST000058",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000058",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST000087",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000087",
+    "organ": "Ovary"
+  },
+  {
+    "accession": "ST001133",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001133",
+    "organ": "Prostate"
+  },
+  {
+    "accession": "ST001920",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001920",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST002578",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002578",
+    "organ": "Ovary"
+  },
+  {
+    "accession": "ST003045",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003045",
+    "organ": "Rectum"
+  },
+  {
+    "accession": "ST004427",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004427",
+    "organ": "Breast; Prostate"
+  },
+  {
+    "accession": "ST002248",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002248",
+    "organ": "Hypopharynx"
+  },
+  {
+    "accession": "ST002341",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002341",
+    "organ": "Colon / colorectum"
+  },
+  {
+    "accession": "ST002731",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002731",
+    "organ": "Prostate"
+  },
+  {
+    "accession": "ST002755",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002755",
+    "organ": "Lung"
+  },
+  {
+    "accession": "ST002839",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002839",
+    "organ": "Lung"
+  },
+  {
+    "accession": "ST003194",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003194",
+    "organ": "Brain"
+  },
+  {
+    "accession": "ST003210",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003210",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003880",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003880",
+    "organ": "Spine / intervertebral disc"
+  },
+  {
+    "accession": "ST004029",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004029",
+    "organ": "Bone marrow / hematopoietic system"
+  },
+  {
+    "accession": "ST004099",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004099",
+    "organ": "Blood / hematopoietic system"
+  },
+  {
+    "accession": "ST004103",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004103",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST004280",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004280",
+    "organ": "Colon / colorectum"
+  },
+  {
+    "accession": "ST004386",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004386",
+    "organ": "Hematopoietic / lymphoid system"
+  },
+  {
+    "accession": "ST004608",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004608",
+    "organ": "Colon / colorectum"
+  },
+  {
+    "accession": "ST004609",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004609",
+    "organ": "Colon / colorectum"
+  },
+  {
+    "accession": "ST004967",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004967",
+    "organ": "Pancreas (modeled lineage; not pancreatic tissue)"
+  },
+  {
+    "accession": "ST005017",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005017",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST002505",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002505",
+    "organ": "Liver"
+  },
+  {
+    "accession": "ST003953",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003953",
+    "organ": "Stomach"
+  },
+  {
+    "accession": "ST004032",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004032",
+    "organ": "Colon / colorectum"
+  },
+  {
+    "accession": "ST000465",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000465",
+    "organ": "Kidney"
+  },
+  {
+    "accession": "ST002234",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002234",
+    "organ": "Bone"
+  },
+  {
+    "accession": "ST002285",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002285",
+    "organ": "Blood / hematopoietic system"
+  },
+  {
+    "accession": "ST002716",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002716",
+    "organ": "Heart"
+  },
+  {
+    "accession": "ST002717",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002717",
+    "organ": "Heart"
+  },
+  {
+    "accession": "ST002719",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002719",
+    "organ": "Lung"
+  },
+  {
+    "accession": "ST002927",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002927",
+    "organ": "Cervix"
+  },
+  {
+    "accession": "ST003027",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003027",
+    "organ": "Esophagus"
+  },
+  {
+    "accession": "ST003033",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003033",
+    "organ": "Skin"
+  },
+  {
+    "accession": "ST003274",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003274",
+    "organ": "Heart"
+  },
+  {
+    "accession": "ST003365",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003365",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003367",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003367",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003411",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003411",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003412",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003412",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003427",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003427",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003428",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003428",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003429",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003429",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003430",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003430",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003431",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003431",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003432",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003432",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003433",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003433",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST003638",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003638",
+    "organ": "Pancreas"
+  },
+  {
+    "accession": "ST003665",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003665",
+    "organ": "Pancreas"
+  },
+  {
+    "accession": "ST003737",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003737",
+    "organ": "Brain (microglial differentiation model; not sampled brain tissue)"
+  },
+  {
+    "accession": "ST004058",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004058",
+    "organ": "Bone marrow / hematopoietic system"
+  },
+  {
+    "accession": "ST004135",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004135",
+    "organ": "Kidney"
+  },
+  {
+    "accession": "ST004166",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004166",
+    "organ": "Skeletal muscle"
+  },
+  {
+    "accession": "ST004205",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST004205",
+    "organ": "Brain (modeled lineage; not brain tissue)"
+  },
+  {
+    "accession": "ST001142",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001142",
+    "organ": "Multiple organs; see per-line annotations"
+  },
+  {
+    "accession": "PDC000739",
+    "repository": "PDC",
+    "url": "https://pdc.cancer.gov/pdc/study/PDC000739",
+    "organ": "Skin (primary origin); metastatic sites vary"
+  },
+  {
+    "accession": "PDC000740",
+    "repository": "PDC",
+    "url": "https://pdc.cancer.gov/pdc/study/PDC000740",
+    "organ": "Skin (primary origin); metastatic sites vary"
+  },
+  {
+    "accession": "PDC000534",
+    "repository": "PDC",
+    "url": "https://pdc.cancer.gov/pdc/study/PDC000534",
+    "organ": "Kidney"
+  },
+  {
+    "accession": "PDC000544",
+    "repository": "PDC",
+    "url": "https://pdc.cancer.gov/pdc/study/PDC000544",
+    "organ": "Kidney"
+  },
+  {
+    "accession": "PDC000561",
+    "repository": "PDC",
+    "url": "https://pdc.cancer.gov/pdc/study/PDC000561",
+    "organ": "Bone marrow / hematopoietic system"
+  },
+  {
+    "accession": "MTBLS264",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS264",
+    "organ": "Blood / hematopoietic system"
+  },
+  {
+    "accession": "MTBLS267",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS267",
+    "organ": "Blood / hematopoietic system"
+  },
+  {
+    "accession": "MTBLS13729",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS13729",
+    "organ": "Colon"
+  },
+  {
+    "accession": "MTBLS127",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS127",
+    "organ": "Liver; skin"
+  },
+  {
+    "accession": "MTBLS11844",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS11844",
+    "organ": "Hematopoietic system"
+  },
+  {
+    "accession": "MTBLS11858",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS11858",
+    "organ": "Hematolymphoid system"
+  },
+  {
+    "accession": "MTBLS16386",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS16386",
+    "organ": "Lung"
+  },
+  {
+    "accession": "MTBLS2806",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS2806",
+    "organ": "Brain"
+  },
+  {
+    "accession": "MTBLS12783",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS12783",
+    "organ": "Colon"
+  },
+  {
+    "accession": "MTBLS13190",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS13190",
+    "organ": "Bone"
+  },
+  {
+    "accession": "MTBLS12245",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS12245",
+    "organ": "Ovary"
+  },
+  {
+    "accession": "MTBLS5155",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS5155",
+    "organ": "Skin"
+  },
+  {
+    "accession": "MTBLS15182",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS15182",
+    "organ": "Lung"
+  },
+  {
+    "accession": "MTBLS16108",
+    "repository": "MetaboLights",
+    "url": "https://www.ebi.ac.uk/metabolights/MTBLS16108",
+    "organ": "Stomach"
+  },
+  {
+    "accession": "ST001860",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001860",
+    "organ": "Pancreas"
+  },
+  {
+    "accession": "ST003370",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003370",
+    "organ": "Lung, liver, breast"
+  },
+  {
+    "accession": "ST003639",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003639",
+    "organ": "Urinary bladder"
+  },
+  {
+    "accession": "ST004104",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004104",
+    "organ": "No mature organ. Parental fibroblasts from skin."
+  },
+  {
+    "accession": "ST004558",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004558",
+    "organ": "Esophagus, breast"
+  },
+  {
+    "accession": "ST005225",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005225",
+    "organ": "Colon"
+  },
+  {
+    "accession": "ST005289",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005289",
+    "organ": "Brain"
+  },
+  {
+    "accession": "ST005473",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005473",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST005512",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005512",
+    "organ": "Oral cavity"
+  },
+  {
+    "accession": "ST005115",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST005115",
+    "organ": "Brain"
+  },
+  {
+    "accession": "ST000093",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000093",
+    "organ": "Skin"
+  },
+  {
+    "accession": "ST000379",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000379",
+    "organ": "Liver"
+  },
+  {
+    "accession": "ST000390",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000390",
+    "organ": "Lung"
+  },
+  {
+    "accession": "ST001045",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001045",
+    "organ": "Colon"
+  },
+  {
+    "accession": "ST001306",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001306",
+    "organ": "Penis"
+  },
+  {
+    "accession": "ST001364",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001364",
+    "organ": "Heart"
+  },
+  {
+    "accession": "ST003104",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003104",
+    "organ": "Heart"
+  },
+  {
+    "accession": "ST004160",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004160",
+    "organ": "Lung, cervix, breast, bone"
+  },
+  {
+    "accession": "ST004323",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004323",
+    "organ": "Heart"
+  },
+  {
+    "accession": "ST000111",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000111",
+    "organ": "Lung"
+  },
+  {
+    "accession": "ST001211",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001211",
+    "organ": "Haematopoietic system"
+  },
+  {
+    "accession": "ST001983",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001983",
+    "organ": "Ovary and fallopian tube"
+  },
+  {
+    "accession": "ST002273",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002273",
+    "organ": "Liver"
+  },
+  {
+    "accession": "ST000784",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000784",
+    "organ": "Prostate"
+  },
+  {
+    "accession": "ST001170",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001170",
+    "organ": "Breast"
+  },
+  {
+    "accession": "ST002151",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002151",
+    "organ": "Placenta"
+  },
+  {
+    "accession": "ST003970",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003970",
+    "organ": "Blood"
+  },
+  {
+    "accession": "ST001653",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001653",
+    "organ": "Hematopoietic / lymphoid system"
+  },
+  {
+    "accession": "ST001835",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001835",
+    "organ": "Hematopoietic / immune system"
+  },
+  {
+    "accession": "ST002084",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002084",
+    "organ": "Hematopoietic / lymphoid system"
+  },
+  {
+    "accession": "ST003963",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003963",
+    "organ": "Hematopoietic / lymphoid system"
+  },
+  {
+    "accession": "ST003965",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003965",
+    "organ": "Hematopoietic / lymphoid system"
+  },
+  {
+    "accession": "ST004272",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004272",
+    "organ": "Male reproductive system"
+  },
+  {
+    "accession": "ST000380",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000380",
+    "organ": "Liver"
+  },
+  {
+    "accession": "ST004027",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004027",
+    "organ": "Hematopoietic / immune system"
+  },
+  {
+    "accession": "ST001908",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001908",
+    "organ": "Hematopoietic system"
+  },
+  {
+    "accession": "ST002548",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002548",
+    "organ": "Lung"
+  },
+  {
+    "accession": "ST001191",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001191",
+    "organ": "Lung"
+  },
+  {
+    "accession": "ST004616",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST004616",
+    "organ": "Eye (retinal model)"
+  },
+  {
+    "accession": "ST001403",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001403",
+    "organ": "Liver"
+  },
+  {
+    "accession": "ST001404",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001404",
+    "organ": "Liver"
+  },
+  {
+    "accession": "ST003741",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST003741",
+    "organ": "Peripheral blood"
+  },
+  {
+    "accession": "ST001957",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001957",
+    "organ": "Midbrain lineage in vitro"
+  },
+  {
+    "accession": "ST000404",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST000404",
+    "organ": "Hematopoietic system"
+  },
+  {
+    "accession": "ST002825",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST002825",
+    "organ": "Brain"
+  },
+  {
+    "accession": "ST001779",
+    "repository": "Metabolomics Workbench",
+    "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001779",
+    "organ": "Lung"
+  }
+]
+;
+const regions=[
+["Brain / neural",130,38,/brain|neural|midbrain|retinal|eye/i],
+["Head and neck",130,78,/oral cavity|hypopharynx/i],
+["Lung",113,117,/\blung\b/i],
+["Heart",144,151,/\bheart\b/i],
+["Breast",172,124,/\bbreast\b/i],
+["Liver",104,174,/\bliver\b/i],
+["Stomach / pancreas",150,188,/stomach|pancreas|esophagus/i],
+["Kidney / adrenal",87,207,/kidney|adrenal/i],
+["Bowel",130,220,/colon|colorectum|rectum/i],
+["Pelvic / reproductive",130,271,/ovary|fallopian|uterus|cervix|prostate|penis|bladder|reproductive|placenta/i],
+["Bone / marrow",100,334,/\bbone\b|marrow|spine|hematopoietic|haematopoietic|hematolymphoid|blood|lymphoid|immune/i],
+["Skin / muscle",160,335,/skin|muscle/i]
+];
+const $=id=>document.getElementById(id);let active="";
+function make(tag,txt,cls){let el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el}
+const counts={};data.forEach(d=>counts[d.repository]=(counts[d.repository]||0)+1);
+for(const [label,count] of [["Accessions",data.length],...Object.entries(counts)]){let box=make("div",undefined,"stat");box.append(make("strong",count),make("span",label));$("stats").append(box)}
+for(const key of Object.keys(counts).sort()){let opt=make("option",key);opt.value=key;$("repo").append(opt)}
+function select(label){active=label;render()}
+let all=make("button","All","filter");all.onclick=()=>select("");$("zones").append(all);
+regions.forEach(([label,x,y,re],i)=>{const n=data.filter(d=>re.test(d.organ)).length;if(!n)return;const b=make("button",String(i+1),"marker");b.style.left=(x-16)+"px";b.style.top=(y-16)+"px";b.title=label+" ("+n+")";b.setAttribute("aria-label",b.title);b.dataset.zone=label;b.onclick=()=>select(label);$("figure").append(b);const f=make("button",(i+1)+". "+label+" ("+n+")","filter");f.dataset.zone=label;f.onclick=()=>select(label);$("zones").append(f)});
+const other=make("button","Other / unassigned","filter");other.dataset.zone="Other";other.onclick=()=>select("Other");$("zones").append(other);
+function render(){document.querySelectorAll("[data-zone]").forEach(b=>b.classList.toggle("active",b.dataset.zone===active));all.classList.toggle("active",!active);let q=$("search").value.toLowerCase().trim(),repo=$("repo").value,re=regions.find(r=>r[0]===active)?.[3];let filtered=data.filter(d=>(!repo||repo===d.repository)&&(!q||[d.accession,d.organ,d.repository].join(" ").toLowerCase().includes(q))&&(!active||(active==="Other"?!regions.some(r=>r[3].test(d.organ)):re.test(d.organ))));$("summary").textContent=filtered.length+" accessions"+(active?" · "+active:"");$("results").replaceChildren();for(const d of filtered){let tr=make("tr"),td=make("td"),a=make("a",d.accession);a.href=d.url;a.target="_blank";a.rel="noopener noreferrer";td.append(a);tr.append(td,make("td",d.repository),make("td",d.organ));$("results").append(tr)}}
+$("search").addEventListener("input",render);$("repo").addEventListener("change",render);render();
+</script></html>
